@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { Store } from '../server/store.mjs'
@@ -7,7 +7,9 @@ import { adapters, policy, savePolicy } from '../server/harness/policy.mjs'
 
 export const probeTools = ['update_profile', 'send_message']
 export function fixture(provider = 'deepseek', model = 'deepseek-flash', count = 2) {
-  const dir = mkdtempSync(join(tmpdir(), 'goodhell-test-'))
+  // Windows CI may expose TEMP using an 8.3 alias. Like the Desktop app,
+  // give the workspace guard the canonical directory, without relaxing it.
+  const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'goodhell-test-')))
   const s = new Store(dir)
   const people = Array.from({ length: count }, (_, index) => {
     const p = s.savePerson({

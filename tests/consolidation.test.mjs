@@ -1,4 +1,8 @@
 import test from 'node:test'
+import fs from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { syncBuiltinESMExports } from 'node:module'
 import assert from 'node:assert/strict'
 import { fixture } from './harness-fixture.mjs'
 import { Chat } from '../server/chat.mjs'
@@ -543,6 +547,12 @@ test('Gemini CLI token totals are billed, never shown as measured occupancy, eve
   assert.equal(old.frame.billing.total, 39716)
   assert.equal(s.one('select actual from ctx_frames where id=?', id).actual, 39716)
   const mock = new Models(s)
+  // The synthetic transport below never spawns a client. Cover the same
+  // billing path on a machine that has never installed Antigravity.
+  const original = fs.existsSync
+  const executable = join(homedir(), 'AppData', 'Local', 'agy', 'bin', 'agy.exe')
+  const probe = t.mock.method(fs, 'existsSync', path => path === executable || original(path))
+  syncBuiltinESMExports()
   try {
     mock.quota = async () => ({ blocked: false })
     mock.antigravity = async (p, sys, user, signal, room, images, bill, usage, review) => {
@@ -566,6 +576,8 @@ test('Gemini CLI token totals are billed, never shown as measured occupancy, eve
     assert(f.estimate + f.reserve <= f.capacity)
     assert.equal(s.one('select count(*) n from ctx_tasks').n, 0)
   } finally {
+    probe.mock.restore()
+    syncBuiltinESMExports()
     mock.close()
   }
 })

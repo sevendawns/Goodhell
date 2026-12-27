@@ -4,6 +4,9 @@ import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
 import { syncBuiltinESMExports } from 'node:module'
 import childProcess from 'node:child_process'
+import os from 'node:os'
+import { mkdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { chooseGemini, withGeminiCatalogRetry, GeminiCatalogError } from '../server/harness/gemini-model.mjs'
 import { fixture } from './harness-fixture.mjs'
 import { Chat } from '../server/chat.mjs'
@@ -120,8 +123,12 @@ test('no retry after a tool, reservation, other failure, deadline or cancellatio
 })
 // Replace the child transport in this test process, retaining the actual ACP
 // SDK, workspace isolation, local MCP handshake, billing and application store.
-function fakeAgy(t, { emptyFirst = false, emptyAlways = false, delayed = false, image = false } = {}) {
+function fakeAgy(t, dir, { emptyFirst = false, emptyAlways = false, delayed = false, image = false } = {}) {
   const log = { attempts: 0, prompts: 0, modes: 0, usage: 0, tools: 0, empty: 0, dirs: new Set() }
+  // Model the CLI's home inside this test fixture. Never read or create
+  // a live user's .gemini directory in a transport test.
+  mkdirSync(join(dir, '.gemini'))
+  const home = t.mock.method(os, 'homedir', () => dir)
   const old = binaries.agy
   binaries.agy = process.execPath
   const mock = t.mock.method(childProcess, 'spawn', (binary, args) => {
@@ -233,6 +240,7 @@ function fakeAgy(t, { emptyFirst = false, emptyAlways = false, delayed = false, 
   syncBuiltinESMExports()
   t.after(() => {
     mock.mock.restore()
+    home.mock.restore()
     syncBuiltinESMExports()
     binaries.agy = old
   })
@@ -243,8 +251,8 @@ for (const fail of [false, true]) {
     'native ACP missing catalog ' +
       (fail ? 'twice stops before inference' : 'recovers in a fresh process before one inference'),
     async t => {
-      const log = fakeAgy(t, { emptyFirst: true, emptyAlways: fail })
       const { s, r, people, cleanup } = fixture('agy', requested, 1)
+      const log = fakeAgy(t, s.dir, { emptyFirst: true, emptyAlways: fail })
       const chat = new Chat(s, { quota: async () => ({ blocked: false }) }, () => {})
       t.after(() => {
         chat.shutdown()
@@ -267,8 +275,8 @@ for (const fail of [false, true]) {
   )
 }
 test('light image session has no MCP, accepts delayed matching options and separates its usage receipt', async t => {
-  const log = fakeAgy(t, { image: true, delayed: true })
   const f = fixture('agy', requested, 1)
+  const log = fakeAgy(t, f.s.dir, { image: true, delayed: true })
   t.after(f.cleanup)
   let billed = 0,
     total = 0
