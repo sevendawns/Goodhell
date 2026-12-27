@@ -1,0 +1,61 @@
+.dailyBudget {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid #dde6f4;
+  border-radius: 9px;
+  color: #566987;
+  background: white;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.dailyBudget > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: space-between;
+}
+.dailyBudget b {
+  color: #285798;
+  font-size: 13px;
+}
+.dailyBudget .budgetMeter {
+  margin: 8px 0;
+  height: 5px;
+  background: #e5edfc;
+  border-radius: 8px;
+}
+.dailyBudget .budgetMeter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #4d87f6;
+}
+.dailyBudget small {
+  color: #687994;
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.dailyBudget .settlement {
+  margin: 5px 0;
+  line-height: 1.7;
+  color: #38577c;
+  overflow-wrap: anywhere;
+}
+.flashBilling {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  color: #304766;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.flashBilling input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0;
+  flex: none;
+  accent-color: #347bf3;
+}

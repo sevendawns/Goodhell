@@ -1,0 +1,677 @@
+.workEntry,
+.evidenceLink,
+.bench .link,
+.workHeading,
+.benchActions,
+.workPerson,
+.chooseMember,
+.workRecord header,
+.projectRow header,
+.planNotes > div,
+.workFlow,
+.workFlow span,
+.idleStatus,
+.idleRoster,
+.idleRoster span,
+.workSwitch,
+.idleLog > div,
+.recallBar,
+.recallForm,
+.recallForm label,
+.recallHit header,
+.recallHit footer,
+.recallHelp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workEntry {
+  gap: 5px;
+  font-size: 13px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  color: #515e72;
+}
+.workEntry:hover,
+.workEntry.working {
+  background: var(--tint);
+  color: var(--blue);
+}
+.evidenceLink {
+  color: #507bbd;
+  font-size: 11.5px;
+  gap: 3px;
+}
+.evidenceLink:hover,
+.bench .link:hover {
+  color: #104dd0;
+}
+.layer.bench {
+  width: min(696px, 94vw);
+  height: min(790px, 90vh);
+}
+.bench > .layerContent {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tabs.workNav {
+  flex: none;
+  margin: 0;
+  padding: 0 26px;
+  align-items: center;
+  gap: 25px;
+}
+.tabs.workNav button {
+  padding: 14px 2px;
+}
+.workNav .workQuota {
+  font-size: 12px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 5px 8px;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 0;
+  color: #64728a;
+}
+.idleDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #abb6c7;
+}
+.idleDot.ok {
+  background: #1db987;
+}
+.benchScroll {
+  padding: 22px 26px 26px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-gutter: stable;
+}
+.bench select,
+.recall select {
+  display: inline-block;
+  width: auto;
+  height: 35px;
+  appearance: auto;
+  max-width: 100%;
+}
+.workHeading h3,
+.idleFields label {
+  white-space: nowrap;
+}
+.idleFields span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bench .link {
+  font-size: 13px;
+  gap: 3px;
+}
+.bench h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.bench h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.bench .workHeading {
+  margin-bottom: 12px;
+}
+.bench .workHeading > span,
+.bench small,
+.bench time,
+.recallHit time,
+.recallHit footer,
+.recallHelp {
+  font-size: 12px;
+  color: #738197;
+}
+.benchNote,
+.idleBanner p,
+.workSwitch p {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #68788f;
+  margin: 8px 0 14px;
+  overflow-wrap: anywhere;
+}
+.benchActions {
+  margin: 15px 0 0;
+  flex-wrap: wrap;
+}
+.bench .btn {
+  font-size: 13px;
+  gap: 5px;
+  padding: 0 15px;
+  min-width: unset;
+  white-space: nowrap;
+}
+.bench select,
+.idleFields input,
+.focusInput,
+.recall select,
+.recallForm label {
+  border: 1px solid #dce2ec;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 13px;
+  background: #fff;
+  min-width: 0;
+}
+.bench input:focus,
+.bench select:focus,
+.recallForm label:focus-within,
+.recall select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #3875fc13;
+}
+.newProject > .field {
+  margin: 0;
+}
+.newProject > .field textarea {
+  min-height: 82px;
+  max-height: 180px;
+}
+.workFlow {
+  background: #f2f6ff;
+  color: #3f639d;
+  padding: 11px 8px;
+  border-radius: 9px;
+  justify-content: space-evenly;
+  font-size: 13px;
+  margin: 14px 0 22px;
+}
+.workFlow > svg {
+  color: #95acd0;
+}
+.workPerson {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+}
+.workPerson:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.chooseMember {
+  width: 28%;
+  gap: 9px;
+  min-width: 0;
+}
+.chooseMember:disabled {
+  opacity: 0.48;
+}
+.chooseMember > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workPerson .mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccd4e0;
+  display: grid;
+  place-items: center;
+}
+.workPerson.chosen .mark {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.focusInput {
+  flex: 1;
+  border-color: transparent;
+  background: #f6f8fb;
+}
+.focusInput:focus {
+  background: white;
+}
+.chooseLead {
+  font-size: 12px;
+  color: #8490a4;
+  width: 66px;
+  text-align: center;
+  border-radius: 7px;
+  padding: 6px 0;
+}
+.chooseLead.selected,
+.chooseLead:hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+.projectRow,
+.workRecord {
+  margin-bottom: 14px;
+  border: 1px solid #e2e7ef;
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-wrap: anywhere;
+}
+.projectRow header,
+.recallHit header,
+.recallHit footer {
+  justify-content: space-between;
+}
+.projectRow h4 {
+  font-size: 15px;
+  margin: 10px 0 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.jobState {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #fff4df;
+  color: #94702c;
+}
+.jobState.done {
+  background: #e4f7f0;
+  color: #168164;
+}
+.jobState.running {
+  background: var(--tint);
+  color: var(--blue);
+}
+.planNotes > div {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #6e798b;
+}
+.planNotes b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.workRecord header,
+.recallHit header {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.workRecord header > span {
+  color: #456cae;
+}
+.workRecord header time {
+  margin-left: auto;
+}
+.workRecord p,
+.recallHit p {
+  line-height: 1.75;
+  margin: 10px 0 5px;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.workRecord p.queryLabel {
+  color: #72809a;
+  font-size: 13px;
+}
+.researchLink {
+  border-top: 1px solid #edf0f5;
+  margin-top: 11px;
+  padding-top: 11px;
+}
+.researchLink a {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #235dcf;
+  text-decoration: none;
+}
+.researchLink a:hover {
+  text-decoration: underline;
+}
+.researchLink svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+.researchLink > div,
+.researchLink details {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #718198;
+}
+.researchLink summary {
+  cursor: pointer;
+  width: max-content;
+  color: #576c8b;
+}
+.researchLink p {
+  max-height: 270px;
+  overflow: auto;
+  font-size: 13px;
+  color: #465571;
+}
+.workRecord pre,
+.labResult pre,
+.labInput {
+  font:
+    13px/1.7 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  overflow: auto;
+  background: #f3f6fa;
+  color: #244464;
+  padding: 14px 16px;
+  border-radius: 9px;
+  tab-size: 2;
+}
+.labInput {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  background: #182539;
+  color: #d7e7fd;
+  resize: vertical;
+  border: 1px solid #233248;
+  max-height: 400px;
+}
+.labInput::selection {
+  background: #356ec6;
+  color: white;
+}
+.labResult {
+  margin-top: 25px;
+}
+.idleBanner {
+  background: linear-gradient(120deg, #eff5ff, #f6f9ff);
+  border: 1px solid #dee9fa;
+  padding: 14px 16px;
+  border-radius: 11px;
+  margin-bottom: 20px;
+  color: #355786;
+}
+.idleBanner p,
+.workSwitch p {
+  margin: 4px 0 0;
+}
+.idleStatus {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.idleStatus strong {
+  color: #265ef1;
+  font-size: 16px;
+}
+.idleScale {
+  border-radius: 6px;
+  background: #dce7fc;
+  height: 4px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.idleScale i {
+  display: block;
+  height: 100%;
+  background: #3a78f4;
+  border-radius: 6px;
+}
+.idleFields {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 10px 22px;
+}
+.idleFields label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  gap: 8px;
+}
+.idleFields label span {
+  color: #708198;
+  white-space: nowrap;
+}
+.idleFields input {
+  width: 72px;
+}
+.idleFields select,
+.idleFields input {
+  color: var(--ink);
+}
+.idleRoster {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin: 10px 0 24px;
+}
+.idleRoster span {
+  gap: 5px;
+}
+.workSwitch {
+  padding: 11px 0;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.workSwitch > svg,
+.workHeading > svg {
+  color: #5577ad;
+  flex: none;
+}
+.workSwitch > div {
+  flex: 1;
+}
+.workSwitch b {
+  font-weight: 500;
+}
+.workSwitch p {
+  margin: 3px 0 0;
+  line-height: 1.6;
+}
+.workSwitch small {
+  white-space: nowrap;
+}
+.bench .saveWorkSettings {
+  position: sticky;
+  bottom: -1px;
+  padding: 10px 0;
+  margin-top: 6px;
+  background: white;
+  box-shadow: 0 -8px 10px #fff;
+  border-top: 1px solid #edf1f8;
+  z-index: 2;
+}
+.tabs.workNav .workQuota {
+  padding: 5px 8px;
+}
+.idleLog {
+  margin-top: 22px;
+}
+.idleLog .workHeading {
+  justify-content: space-between;
+}
+.idleLog > div:not(.workHeading) {
+  font-size: 13px;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.idleLog b {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5272a4;
+}
+.memory .growthItem.goal header {
+  color: #287866;
+}
+.memory .growthItem.values header {
+  color: #8661b3;
+}
+.memory .growthItem.reflect header {
+  color: #346cb1;
+}
+.recallBar select:nth-child(2),
+.recallForm label,
+.recallForm input {
+  flex: 1;
+  min-width: 0;
+}
+.recallForm {
+  margin: 10px 0;
+}
+.recallForm label {
+  height: 38px;
+  padding-left: 12px;
+}
+.recallForm svg,
+.recallHelp svg {
+  flex: none;
+  color: #7a8ca4;
+}
+.recallForm input:focus {
+  outline: 0;
+}
+.recallHelp {
+  margin: 12px 0 16px;
+  line-height: 1.65;
+}
+.recallHit {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+  overflow-wrap: anywhere;
+}
+.recallHit p {
+  font-size: 13px;
+  margin: 7px 0;
+}
+.recallHit footer .link {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 1080px) {
+  .workEntry span {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .benchScroll {
+    padding: 17px 16px;
+  }
+  .tabs.workNav {
+    padding: 0 16px;
+    gap: 17px;
+  }
+  .workNav .workQuota {
+    display: none;
+  }
+  .workNav button {
+    font-size: 13px;
+  }
+  .idleFields {
+    grid-template-columns: 1fr;
+  }
+  .workFlow span {
+    gap: 4px;
+  }
+  .workFlow svg,
+  .workHeading > svg {
+    display: none;
+  }
+  .workFlow {
+    font-size: 12px;
+  }
+  .workPerson {
+    gap: 6px;
+  }
+  .chooseMember {
+    width: 37%;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .focusInput {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .chooseLead {
+    width: 53px;
+    font-size: 11px;
+  }
+  .workRecord,
+  .projectRow {
+    padding: 12px;
+  }
+  .idleLog > div:not(.workHeading) > small {
+    display: none;
+  }
+  .workSwitch > svg {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  .workEntry {
+    padding: 7px 4px;
+  }
+  .idleStatus .spacer,
+  .idleLog .workHeading > small {
+    display: none;
+  }
+  .workFlow {
+    gap: 4px;
+  }
+  .tabs.workNav {
+    gap: 12px;
+  }
+  .chatHeader {
+    gap: 3px;
+  }
+}
+
+.tabs.workNav .goAgentCenter {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  color: #486796;
+}
+.workLimits {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  background: #f3f7ff;
+  color: #385e98;
+  padding: 11px 14px;
+  margin: 12px 0;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.workLimits strong {
+  font-weight: 600;
+}
+.workLimits p {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: #5e738c;
+}
+.workLimits span {
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .tabs.workNav .goAgentCenter svg {
+    display: none;
+  }
+  .workLimits {
+    gap: 3px 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .workLimits strong {
+    flex-basis: 100%;
+  }
+  .tabs.workNav {
+    gap: 10px;
+  }
+}

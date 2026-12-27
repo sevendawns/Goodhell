@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["listen", "reply", "tool"]
+    },
+    "message": {
+      "type": "string"
+    },
+    "more": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "self": {
+      "type": "string"
+    },
+    "with": {
+      "type": "string"
+    },
+    "impression": {
+      "type": "string"
+    },
+    "remember": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "signature",
+              "nickname",
+              "topics",
+              "talk",
+              "mention",
+              "send_group_message",
+              "image",
+              "search",
+              "read",
+              "paper",
+              "experiment",
+              "recall",
+              "history",
+              "context",
+              "progress",
+              "values",
+              "reflect",
+              "goal",
+              "later",
+              "note",
+              "avatar",
+              "setting",
+              "append",
+              "clearSetting",
+              "self",
+              "relation",
+              "clearRelation",
+              "remember",
+              "edit",
+              "forget",
+              "notice",
+              "clearNotice",
+              "mute",
+              "unmute"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["op", "target", "value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["action", "message", "more", "self", "with", "impression", "remember", "changes"],
+  "additionalProperties": false
+}

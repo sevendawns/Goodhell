@@ -1,0 +1,32 @@
+name: 报告问题
+description: 用可复现的步骤报告异常
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: "请先脱敏。不要上传 API 密钥、MCP 配置、登录信息、数据库或真实对话。涉及安全漏洞时，请先查看 SECURITY.md。"
+  - type: input
+    id: version
+    attributes:
+      label: Goodhell 版本、Windows 版本与安装方式
+      placeholder: 1.0.0，Windows 11 x64，免安装 ZIP
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: 连接方式与客户端版本
+      description: 只列出渠道、型号与版本。请勿填写账号或凭据。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何用空白环境或虚构资料复现
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期和实际结果
+      description: 可提供脱敏后的单条错误提示或截图。
+    validations:
+      required: true

@@ -1,0 +1,136 @@
+.followMembers {
+  margin-top: 7px;
+  font-size: 13px;
+}
+.followMembers summary {
+  color: var(--blue);
+  cursor: pointer;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px 0;
+}
+.followMembers[open] summary {
+  margin-bottom: 5px;
+}
+.followMembers label {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) minmax(140px, 49%);
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+}
+.followMembers label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.followMembers label .pick select {
+  font-size: 13px;
+  height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.talkEntry {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 11px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e7edf4;
+  font-size: 14px;
+}
+.talkEntry header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+.talkEntry strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.talkEntry p {
+  color: #536477;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 3px 0 0;
+}
+.talkEntry small,
+.talkEntry time {
+  color: #788699;
+  font-size: 12px;
+}
+.talkCue {
+  display: flex;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: #89560b;
+  background: #fff6e6;
+  padding: 6px 9px;
+  border-radius: 5px;
+  width: fit-content;
+}
+.talkResult {
+  color: #66768a;
+  font-size: 13px;
+  max-width: 150px;
+  text-align: right;
+}
+.talkResult small {
+  display: block;
+  margin-top: 5px;
+}
+.talkResult.posted {
+  color: #177556;
+}
+.talkResult.live {
+  color: var(--blue);
+}
+@media (max-width: 570px) {
+  .talkEntry {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 6px 9px;
+  }
+  .talkResult {
+    grid-column: 2;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    text-align: left;
+    max-width: none;
+  }
+  .talkResult small {
+    margin-top: 0;
+  }
+  .conversationAudit .agentAuditFilter {
+    font-size: 12px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+}
+
+.talkCue details {
+  width: 100%;
+}
+.talkCue summary {
+  cursor: pointer;
+  width: fit-content;
+  color: #805714;
+}
+.talkCue details p {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 455px) {
+  .layer.agentCenter .tabs.agentTabs {
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .layer.agentCenter .tabs.agentTabs button {
+    font-size: 12px;
+    padding: 14px 0 12px;
+  }
+}

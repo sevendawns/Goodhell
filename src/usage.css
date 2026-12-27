@@ -1,0 +1,418 @@
+.layer.usageDialog {
+  width: min(790px, 95vw);
+  height: min(868px, 93vh);
+  font-variant-numeric: tabular-nums;
+}
+.usageDialog .layerContent {
+  padding: 0 24px 19px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.usageDialog
+  :is(
+    .usageMenu,
+    .usageMenu nav,
+    .usageRefresh,
+    .usageQuota header,
+    .usageName,
+    .usageHeading,
+    .usageModel header,
+    .usageWallet,
+    .usageHelp
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.usageMenu {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  padding: 14px 0 12px;
+}
+.usageMenu nav {
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.usageMenu nav button {
+  padding: 5px 13px;
+  color: #5b687b;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.usageMenu nav button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 1px 3px #183c6920;
+  font-weight: 600;
+}
+.usageRefresh,
+.usageHelp,
+.usageWallet button {
+  color: var(--blue);
+  font-size: 13px;
+}
+.usageRefresh:disabled {
+  color: var(--muted);
+}
+.usageTotals {
+  display: grid;
+  grid-template-columns: 1.12fr 0.9fr 1fr;
+  margin-bottom: 14px;
+  border-radius: 11px;
+  padding: 15px 0;
+  background: #f1f6ff;
+}
+.usageTotals > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 1px solid #dce6f7;
+  padding: 0 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.usageTotals > div:first-child {
+  border: none;
+  color: #275fd7;
+}
+.usageTotals small {
+  color: #586c8f;
+}
+.usageTotals strong {
+  font-size: clamp(17px, 2.2vw, 24px);
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+.usagePools {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 274px), 1fr));
+}
+.usageQuota {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  --quota-color: #119a80;
+}
+.usageQuota.agy {
+  --quota-color: #467dff;
+}
+.usageQuota.agyClaude {
+  --quota-color: #c66840;
+}
+.usagePools > .usageQuota:nth-child(3):last-child {
+  grid-column: 1/-1;
+}
+.usageQuota.agyClaude:nth-child(3) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 254px), 1fr));
+  column-gap: 28px;
+}
+.usageQuota.agyClaude:nth-child(3) :is(header, p) {
+  grid-column: 1/-1;
+}
+.usageQuota header i {
+  display: block;
+  background: var(--quota-color);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.usageQuota header span {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+.usageQuota p,
+.usageNote,
+.usageWait,
+.usageInfo {
+  font-size: 12px;
+  color: #6b7b91;
+  line-height: 1.65;
+  margin-top: 9px;
+}
+.usageLimit {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 7px 10px;
+  padding-top: 10px;
+  font-size: 12px;
+  align-items: center;
+}
+.usageLimit small {
+  justify-self: end;
+}
+.usageLimit progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 5px;
+  background: #eff3f9;
+  border: 0;
+  border-radius: 9px;
+  appearance: none;
+  overflow: hidden;
+}
+.usageLimit progress::-webkit-progress-bar {
+  background: #eff3f9;
+}
+.usageLimit progress::-webkit-progress-value {
+  background: var(--quota-color);
+  border-radius: 8px;
+}
+.usageLimit progress.low {
+  --quota-color: #e28926;
+}
+.usageWallet {
+  padding: 10px 2px 2px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #45546d;
+}
+.usageWallet button {
+  margin-left: auto;
+}
+.usageHeading {
+  margin: 17px 0 9px;
+}
+.usageHeading small {
+  margin-left: auto;
+}
+.usageTable {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.usageLabels,
+.usagePersonTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) 0.56fr 1fr 1.1fr 16px;
+  text-align: right;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 15px;
+}
+.usageLabels {
+  background: #f6f8fb;
+  color: #69798e;
+  font-size: 12px;
+  padding-block: 8px;
+}
+.usageLabels span:first-child,
+.usageName {
+  text-align: left;
+}
+.usagePerson + .usagePerson {
+  border-top: 1px solid var(--line);
+}
+.usagePersonTop:hover,
+.usagePerson.expanded .usagePersonTop {
+  background: #f6f9ff;
+}
+.usagePersonTop > span,
+.usageName > span {
+  min-width: 0;
+}
+.usagePersonTop :is(small, b) {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.usagePersonTop small {
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.usagePersonTop > svg {
+  color: #91a0b6;
+}
+.usagePersonTop b {
+  font-size: 14px;
+  font-weight: 550;
+}
+.usageCost b {
+  font-size: 13px;
+  color: #345785;
+}
+.usageBreak {
+  padding: 4px 17px 13px;
+  background: #f7faff;
+  font-size: 12px;
+  color: #596880;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.usageModel {
+  border-top: 1px solid #dfe7f4;
+  margin-top: 5px;
+  padding: 9px 0 5px;
+}
+.usageModel header {
+  flex-wrap: wrap;
+}
+.usageModel header b {
+  color: var(--ink);
+  font-size: 13px;
+}
+.usageLevels {
+  margin: 5px 0;
+}
+.usageLevels summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.usageLevels > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #dfe7f4;
+}
+.usageLevels > div > span:last-child {
+  text-align: right;
+  flex: none;
+}
+.usageStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 8px 0;
+}
+.usageStats > div {
+  display: grid;
+  gap: 2px;
+  border-radius: 6px;
+  background: #fff;
+  padding: 7px 10px;
+}
+.usageStats b {
+  font-size: 14px;
+  color: #32496f;
+}
+.usageDialog .usageCaveat {
+  color: #935715;
+}
+.usageHelp {
+  margin: 10px 0 2px;
+  gap: 5px;
+}
+.usageInfo {
+  padding: 3px 0;
+}
+.usageInfo p + p {
+  margin-top: 6px;
+}
+.usageInfo a {
+  display: inline-block;
+  margin-right: 14px;
+}
+.usageWait {
+  padding: 15px 5px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .layer.usageDialog .layerContent {
+    padding-inline: 13px;
+    scrollbar-gutter: auto;
+  }
+  .usageMenu nav {
+    gap: 1px;
+  }
+  .usageMenu nav button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .usageTotals {
+    padding: 11px 0;
+  }
+  .usageTotals > div {
+    padding-inline: 8px;
+  }
+  .usageTotals small,
+  .usageWallet small,
+  .usageLimit small {
+    font-size: 11px;
+  }
+  .usageTotals strong {
+    font-size: clamp(13px, 4vw, 18px);
+  }
+  .usageWallet span,
+  .usageWallet button {
+    font-size: 12px;
+  }
+  .usageLabels,
+  .usagePersonTop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.64fr) minmax(0, 0.86fr) 13px;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .usageLabels span:nth-child(2),
+  .usageTimes {
+    display: none;
+  }
+  .usagePersonTop .usageName {
+    gap: 6px;
+  }
+  .usagePersonTop b,
+  .usagePersonTop small {
+    font-size: 12px;
+  }
+  .usagePersonTop small {
+    font-size: 10px;
+  }
+  .usagePersonTop .usageCost b {
+    font-size: 11px;
+  }
+  .usageStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .usageBreak {
+    padding: 2px 11px 10px;
+  }
+  .usagePools {
+    gap: 8px;
+  }
+  .usageQuota {
+    padding: 11px 13px;
+  }
+  .usageHeading {
+    margin-top: 13px;
+  }
+}
+@media (max-width: 430px) {
+  .usageName > .avatar {
+    display: none;
+  }
+}
+
+.usagePurposes {
+  padding: 8px 12px 12px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #445875;
+}
+.usagePurposes strong {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.usagePurposes > div {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.7fr 1.5fr 1fr;
+  gap: 5px;
+  text-align: right;
+}
+.usagePurposes > div span:first-child {
+  text-align: left;
+}
+.usagePurposes p {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #697a92;
+}

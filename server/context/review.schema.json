@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["listen"]
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "fade",
+              "normal",
+              "question",
+              "remember",
+              "revise",
+              "resolve",
+              "reflect",
+              "self",
+              "relation",
+              "values",
+              "goal"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["op", "target", "value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["action", "changes"],
+  "additionalProperties": false
+}

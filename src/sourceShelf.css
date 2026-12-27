@@ -1,0 +1,124 @@
+.gh-shelf,
+.gh-source,
+.gh-receipt {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gh-shelf {
+  font-size: 13px;
+  border: 1px solid #dbe4f2;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f7f9fd;
+  color: #2f4261;
+  margin-bottom: 10px;
+  scroll-margin-top: 12px;
+}
+.gh-shelf p,
+.gh-shelf small,
+.gh-shelf h4 {
+  margin: 0;
+}
+.gh-shelf p,
+.gh-shelf small,
+.gh-receipt {
+  color: #637493;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.gh-shelf .gh-pages {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.gh-source {
+  border-radius: 10px;
+  border: 1px solid #e2e9f3;
+  background: #fff;
+  padding: 12px;
+}
+.gh-shelf .gh-addr {
+  color: #3e67ad;
+  font-size: 12px;
+  word-break: break-all;
+}
+.gh-shelf > .link,
+.gh-source > .link {
+  align-self: flex-start;
+}
+.gh-source-row,
+.gh-receipt div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gh-source-row > input {
+  background: white;
+  border: 1px solid #dce5f3;
+  min-width: 0;
+  flex: 1;
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+.gh-source-row > span,
+.gh-source-row > .active {
+  background: #e6efff;
+  color: #2c5fbc;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.gh-source h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.gh-source summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.gh-source[open] summary {
+  margin-bottom: 8px;
+}
+.gh-receipt {
+  gap: 4px;
+}
+.gh-receipt progress {
+  max-width: 86px;
+  accent-color: #497ef6;
+  height: 8px;
+}
+.gh-attempt {
+  font-size: 12px;
+  color: #955b1c;
+}
+.gh-shelf pre,
+.gh-check-output pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  padding: 14px;
+  border: 1px solid #e0e8f1;
+  border-radius: 8px;
+  background: white;
+  line-height: 1.7;
+  margin: 2px 0;
+  font: inherit;
+}
+.gh-check-output {
+  min-width: 0;
+  font-size: 13px;
+}
+.gh-check-output > div {
+  margin: 10px 0;
+}
+.gh-check-output pre {
+  font-family: Consolas, monospace;
+}

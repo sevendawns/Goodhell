@@ -1,0 +1,153 @@
+.thread-cues,
+.ref-controls,
+.ref-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.thread-cues {
+  max-width: 100%;
+  gap: 4px 7px;
+  margin-top: 5px;
+}
+.thread-cues button {
+  font-size: 11px;
+  color: #5976a1;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  line-height: 1.55;
+}
+.thread-cues .erratum {
+  color: #ab590b;
+  background: #fff3e4;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.thread-cues button:hover,
+.ref-quote:hover small {
+  color: #2967e1;
+  text-decoration: underline;
+}
+.layer.link-sheet {
+  width: 590px;
+  height: min(78vh, 732px);
+  max-width: calc(100vw - 20px);
+}
+.link-sheet .layerContent,
+.ref-stack,
+.ref-list,
+.ref-card,
+.ref-quote {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.link-sheet .layerContent {
+  padding: 0;
+  overflow: hidden;
+  flex: 1;
+}
+.ref-hero {
+  margin: 6px 20px 10px;
+  background: #f2f6fc;
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+.ref-hero p,
+.ref-quote span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.58;
+  text-align: left;
+  font-size: 14px;
+}
+.link-sheet p {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+.link-sheet small,
+.ref-muted {
+  color: #61738f;
+  line-height: 1.6;
+  font-size: 12px;
+}
+.link-sheet .tabs {
+  padding-left: 14px;
+  flex-shrink: 0;
+}
+.ref-stack {
+  gap: 12px;
+  padding: 16px 20px 22px;
+  overflow: auto;
+  font-size: 14px;
+}
+.ref-stack > * {
+  flex-shrink: 0;
+}
+.ref-title {
+  justify-content: space-between;
+}
+.ref-controls input,
+.ref-controls select {
+  min-width: 0;
+  padding: 8px;
+  font-size: 13px;
+  border: 1px solid #d9e2ef;
+  border-radius: 7px;
+  background: #fff;
+}
+.ref-controls input {
+  flex: 1;
+  min-width: 100px;
+}
+.ref-card {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f2;
+  border-radius: 10px;
+  gap: 8px;
+}
+.ref-list {
+  gap: 10px;
+  min-width: 0;
+}
+.ref-quote {
+  background: #f6f8fc;
+  padding: 9px 11px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+  font-weight: 400;
+  border-radius: 8px;
+  width: 100%;
+  color: #25344e;
+  min-width: 0;
+}
+.ref-quote span {
+  width: 100%;
+}
+.ref-card p {
+  line-height: 1.6;
+}
+.link-sheet summary {
+  cursor: pointer;
+  margin: 0 0 8px;
+}
+@media (max-width: 510px) {
+  .ref-stack {
+    padding: 12px;
+  }
+  .ref-hero {
+    margin: 4px 12px 10px;
+  }
+  .ref-controls {
+    gap: 6px;
+  }
+  .ref-controls input {
+    font-size: 12px;
+  }
+}

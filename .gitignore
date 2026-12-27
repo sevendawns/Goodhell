@@ -1,0 +1,35 @@
+# Local identities, keys, cookies, conversations and model working directories
+/data/
+/.run/
+/runtime/
+/test-artifacts/
+.env*
+*.sqlite*
+*.db
+*.log
+*.pem
+*.pfx
+*.key
+*.gguf
+*.onnx
+*.part
+*.bak
+*.lnk
+*.zip
+*.tar*
+*.7z
+
+# Generated output, downloaded SDKs, packages
+/node_modules/
+/dist/
+/vendor/
+/releases/
+*.exe
+*.dll
+*.pdb
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

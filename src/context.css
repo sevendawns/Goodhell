@@ -1,0 +1,390 @@
+.ctx {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  --ctx-fg: #516480;
+  --ctx-muted: #657892;
+  --ctx-line: #dfe7f0;
+}
+.ctx b,
+.ctx h4,
+.ctx strong {
+  font-weight: 550;
+  color: #1e334e;
+}
+.ctx h4 {
+  margin: 18px 0 9px;
+  font-size: 14px;
+}
+.ctx small,
+.ctx .ctxNote {
+  display: block;
+  font-size: 12px;
+  color: var(--ctx-muted);
+  line-height: 1.65;
+}
+.ctx .ctxNote {
+  margin: 8px 0;
+}
+.ctx .ctxRow,
+.ctxHead,
+.ctxNav,
+.ctxNav > div,
+.ctxCommands,
+.ctx .link,
+.ctxNav button,
+.ctxSourceLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctx .ctxRow,
+.ctxNav {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+.ctx .link {
+  font-size: 13px;
+  gap: 5px;
+}
+.ctx button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ctx .ctxLead {
+  margin: 14px 0 10px;
+}
+.ctx .ctxLead select {
+  max-width: 68%;
+  width: auto;
+}
+.ctxHead {
+  gap: 12px;
+}
+.ctxHead > div {
+  flex: 1;
+  min-width: 0;
+}
+.ctxHead strong {
+  font-size: 16px;
+  margin-right: 10px;
+}
+.ctxHead span {
+  color: var(--ctx-fg);
+}
+.ctxNav {
+  margin-top: 15px;
+}
+.ctxNav > div {
+  background: #f1f4f8;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+.ctxNav button {
+  border-radius: 7px;
+  padding: 6px 11px;
+  color: var(--ctx-fg);
+  gap: 5px;
+}
+.ctxNav button[aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 3px #192d4924;
+  color: var(--blue);
+  font-weight: 550;
+}
+.ctx .agentAction[aria-pressed='true'] {
+  border-color: #bed4fb;
+  background: #eef5ff;
+  color: #205bab;
+}
+.ctx .ctxBlock {
+  background: white;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--ctx-line);
+  border-radius: 11px;
+  padding: 14px 17px;
+  margin: 10px 0;
+  text-align: left;
+  box-shadow: 0 2px 5px #34486505;
+}
+.ctx .ctxUsage {
+  background: linear-gradient(160deg, #f4f8ff 0%, #fff 48%);
+  border-color: #d9e5f8;
+}
+.ctx .ctxReading {
+  font-size: 13px;
+  color: var(--ctx-fg);
+  margin: 3px 0;
+}
+.ctxReading strong {
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: -0.4px;
+}
+.ctxReading b {
+  font-size: 18px;
+  color: var(--blue);
+}
+.ctx .ctxReading b.agentWarning {
+  color: #b75829;
+}
+.ctxMeter,
+.ctxStack {
+  height: 8px;
+  border-radius: 8px;
+  background: #e6edf7;
+  overflow: hidden;
+  margin-bottom: 7px;
+  display: flex;
+}
+.ctxMeter > div {
+  background: var(--blue);
+  border-radius: 8px;
+}
+.ctx .ctxBreak {
+  margin: 15px 0 9px;
+  padding-top: 12px;
+  border-top: 1px solid #e8edf6;
+}
+.ctxStack {
+  height: 6px;
+}
+.ctxGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 8%;
+  margin: 13px 0;
+  color: var(--ctx-fg);
+}
+.ctxGrid div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ctxGrid i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+.ctxGrid span {
+  margin-left: auto;
+  color: var(--ink);
+}
+.ctx .ctxSourceLink,
+.ctx details:not(.ctxBlock) {
+  border-top: 1px solid #eaf0f6;
+  margin-top: 8px;
+  padding: 9px 0 1px;
+  text-align: left;
+  width: 100%;
+  color: var(--ctx-fg);
+}
+.ctxSourceLink > span {
+  flex: 1;
+}
+.ctx summary {
+  cursor: pointer;
+  user-select: none;
+  color: var(--ctx-fg);
+}
+.ctx .ctxSourceLink:hover,
+.ctx summary:hover {
+  color: var(--blue);
+}
+.ctx details p,
+.ctx .ctxBlock > p:not(.ctxNote) {
+  margin: 6px 0;
+  white-space: pre-line;
+}
+.ctx .ctxSources > div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  max-height: 130px;
+  overflow: auto;
+}
+.ctx .ctxSources button {
+  padding: 1px 6px;
+  color: #375f92;
+  border-radius: 4px;
+  background: #f0f5fc;
+  font-size: 12px;
+}
+.ctx .ctxSources button[aria-pressed='true'] {
+  background: #336ed1;
+  color: #fff;
+}
+.ctx .ctxCommands {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.ctx .ctxCommands input {
+  width: 111px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  padding: 7px 9px;
+}
+.ctx .ctxEpisode:hover {
+  background: #f9fbff;
+  border-color: #acc8f8;
+}
+.ctx .ctxEpisode > div:nth-child(2) {
+  margin: 4px 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: #304666;
+}
+.ctx .ctxEpisode svg {
+  vertical-align: -2px;
+}
+.ctx .ctxEvent + .ctxEvent {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ctx-line);
+}
+.ctx .ctxQuotes {
+  padding: 0;
+  list-style: none;
+}
+.ctxQuotes li {
+  white-space: pre-wrap;
+  border-left: 2px solid #d6e5f9;
+  margin: 12px 0;
+  padding-left: 11px;
+  color: #2b405c;
+}
+.ctxQuotes small span {
+  color: #2366b9;
+}
+.ctxRegen {
+  padding-top: 12px;
+  border-top: 1px solid var(--ctx-line);
+}
+.ctxTag {
+  font-size: 12px;
+  border-radius: 6px;
+  background: #edf4fb;
+  color: #3268a6;
+  padding: 2px 8px;
+}
+.ctxTag.warn {
+  background: #fff3df;
+  color: #a35315;
+}
+.ctxTag.active {
+  background: #e5f7ef;
+  color: #18774e;
+}
+.ctx .ctxFields {
+  margin: 9px 0;
+}
+.ctxFields div {
+  display: flex;
+  gap: 10px;
+  margin: 3px 0;
+}
+.ctxFields dt {
+  flex: none;
+  width: 70px;
+  color: var(--ctx-muted);
+}
+.ctxFields dd {
+  white-space: pre-wrap;
+  margin: 0;
+  min-width: 0;
+}
+.ctx .ctxMeta {
+  border-top: 1px solid var(--ctx-line);
+  padding-top: 10px;
+  margin-top: 9px;
+}
+.ctx .ctxHistory {
+  padding: 12px;
+  margin: 10px 0;
+  background: #f6f9fd;
+  border-radius: 8px;
+}
+.ctx select {
+  max-width: 100%;
+}
+.ctx pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 12px;
+  text-align: left;
+}
+.ctxBlank {
+  background: #f8faff;
+  padding: 32px 20px;
+  color: var(--ctx-muted);
+  text-align: center;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.ctxBlank b {
+  display: block;
+  margin: 6px 0;
+}
+.ctxBlank p {
+  max-width: 400px;
+  margin: auto;
+}
+@media (max-width: 660px) {
+  .agentCenter .tabs.agentTabs {
+    gap: 16px;
+    padding: 0 15px;
+  }
+  .agentCenter .agentScroll {
+    padding: 14px 15px 25px;
+  }
+  .ctxHead span {
+    display: block;
+  }
+  .ctx .ctxBlock {
+    padding: 12px;
+  }
+  .ctxNav button {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  .ctxNav > small {
+    display: none;
+  }
+  .ctx .ctxRow small {
+    font-size: 11px;
+  }
+  .ctx .ctxGrid {
+    gap: 5px 6%;
+    font-size: 12px;
+  }
+  .ctxNav svg {
+    display: none;
+  }
+  .ctx .ctxLead select {
+    max-width: 62%;
+  }
+  .ctx .ctxCommands {
+    gap: 5px;
+  }
+  .ctx .ctxCommands .agentAction {
+    padding: 6px 8px;
+  }
+}
+
+.ctxTry {
+  margin: 12px auto 0;
+  background: white;
+}
+.ctx .ctxPreview {
+  border-left: 3px solid #82afee;
+  padding: 7px 10px;
+  background: #f3f7ff;
+}
